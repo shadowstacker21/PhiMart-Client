@@ -11,6 +11,8 @@ import PrivateRoute from '../components/PrivateRoute';
 import ActivateAccount from '../components/Registration/ActivateAccount';
 import DashboardLayout from '../Layout/DashboardLayout';
 import Profile from '../pages/Profile';
+import ForgotPassword from '../components/Registration/Forgot/ForgotPassword';
+import ConfirmResetPassword from '../components/Registration/Forgot/ConfirmResetPassword';
 
 
 const AppRoutes = () => {
@@ -25,6 +27,9 @@ const AppRoutes = () => {
                 <Route path='login' element={<Login/>}/>
                 <Route path='register' element={<Register/>}/>
                 <Route path='activate/:uid/:token' element={<ActivateAccount/>}></Route>
+                <Route path='reset/password' element={<ForgotPassword/>}></Route>
+                <Route path='password/reset/confirm/:uid/:token' element={<ConfirmResetPassword/>}></Route>
+                
                
             </Route>
             {/* Private Route */}

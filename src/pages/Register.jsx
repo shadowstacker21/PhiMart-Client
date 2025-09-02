@@ -1,12 +1,19 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import useAuthContext from '../hooks/useAuthContext';
 import ErrorAlert from '../components/ErrorAlert';
+import apiClient from '../Services/api-client';
+import SuccessAlert from '../components/SuccessAlert';
 
 const Register = () => {
     const {registerUser,errorMsg}=useAuthContext();
     const [successMsg,setSuccessMsg]=useState("");
+    const [Msg,setMsg]=useState("");
+    const [error,setError]=useState("");
+    const [registerdEmail,setRegisteredEmail]=useState(null);
+    const [isDisable,setIsDisable]=useState(false);
+    const [count,setCount]=useState(0);
 
     const {register,handleSubmit,formState:{errors},watch}=useForm();
     const onSumbit=async(data)=>{
@@ -15,6 +22,7 @@ const Register = () => {
          const response=await registerUser(data);
          if(response.success){
             setSuccessMsg(response.message);
+            setRegisteredEmail(data.email)
             
            
          }
@@ -22,6 +30,33 @@ const Register = () => {
         console.log("Registration Failed",error);
        }
     }
+    const handleresent=async()=>{
+        if(!registerdEmail) return;
+        setMsg("")
+        setError("")
+        setIsDisable(true);     
+    setCount(15); 
+        try{
+            await apiClient.post("auth/users/resend_activation/",{email:registerdEmail})
+            setMsg("Activation email resent successfully. Please check your email")
+        }
+        catch(error){
+            setError("Failed to resent activation email. Try again")
+            console.log(error.response?.data|| error.message);
+        }
+
+    }
+    useEffect(()=>{
+        if(count===0){
+            setIsDisable(false);
+            return;
+        }
+        const timer=setInterval(() => {
+            setCount(prevsecond=>prevsecond-1)
+            
+        }, 1000);
+        return ()=>clearInterval(timer);
+    },[count])
     
     return (
 
@@ -36,6 +71,12 @@ const Register = () => {
                     </svg>
                     <span>{successMsg}</span>
                     </div>
+                    )}
+                    {error&&(
+                        <ErrorAlert error={error}/>
+                    )}
+                    {Msg && (
+                        <SuccessAlert success={Msg}/>
                     )}
                     <h2 className='card-title text-2xl font-bold'>Sign up</h2>
                     <p className='text-base-content/70'>
@@ -154,6 +195,13 @@ const Register = () => {
                         <button type='submit' className='btn btn-primary w-full'>Sign Up</button>
 
                     </form>
+                    <button
+                    onClick={handleresent}
+                    disabled={!registerdEmail || isDisable}
+                    
+                    className='link link-primary font-semibold' >
+                       {isDisable?`Resend in ${count}s`:"Resend Code"}
+                        </button>
                     <div className='text-center mt-4'>
                         <p className='text-base-content/70'>
                         Already have an account?{" "}

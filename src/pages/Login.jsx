@@ -63,6 +63,8 @@ const Login = () => {
                         {loading ?"Loggin in....":"Login"}
                         </button>
                     </form>
+                     
+                     <Link to='/reset/password' className="link link-primary font-semibold">Forgot Password</Link>
                     <div className="text-center mt-4">
                         <p className="text-base-content/70">
                         Don&apos;t have an account?{" "}
@@ -72,8 +74,10 @@ const Login = () => {
 
                     </div>
                 </div>
+                
 
             </div>
+           
             
         </div>
     );

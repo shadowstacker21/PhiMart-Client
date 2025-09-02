@@ -96,6 +96,7 @@ const useAuth = () =>{
               return handleAPIError(error,"Registration Failed! Try Again")
         }
     }
+   
     // Log Out User
     const logoutUser=()=>{
         setAuthTokens(null);
