@@ -1,10 +1,11 @@
 import img from "../../assets/images/IMG_3104.jpeg"
 import { FiMenu, FiX } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import useAuthContext from "../../hooks/useAuthContext";
 
 const Navbar = ({sidebarOpen}) => {
-    const {logoutUser}=useAuthContext()
+    const {logoutUser}=useAuthContext();
+     const navigate=useNavigate();
     return (
         <div className="navbar bg-base-100 border-b">
                        <div className="flex-none lg:hidden">
@@ -45,7 +46,10 @@ const Navbar = ({sidebarOpen}) => {
                                        <Link to="/settings">Settings</Link>
                                    </li>
                                    <li>
-                                       <button onClick={logoutUser}>Logout</button>
+                                       <Link to="/dashboard">Dashboard</Link>
+                                   </li>
+                                   <li>
+                                       <button onClick={()=>logoutUser(navigate)}>Logout</button>
                                    </li>
                                    
                                </ul>

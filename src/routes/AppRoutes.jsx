@@ -13,6 +13,11 @@ import DashboardLayout from '../Layout/DashboardLayout';
 import Profile from '../pages/Profile';
 import ForgotPassword from '../components/Registration/Forgot/ForgotPassword';
 import ConfirmResetPassword from '../components/Registration/Forgot/ConfirmResetPassword';
+import ProductDetails from '../pages/ProductDetails';
+import Cart from '../pages/Cart';
+import Orders from '../pages/Orders';
+import PaymentSuccess from '../pages/PaymentSuccess';
+import AddProduct from '../pages/AddProduct';
 
 
 const AppRoutes = () => {
@@ -29,7 +34,7 @@ const AppRoutes = () => {
                 <Route path='activate/:uid/:token' element={<ActivateAccount/>}></Route>
                 <Route path='reset/password' element={<ForgotPassword/>}></Route>
                 <Route path='password/reset/confirm/:uid/:token' element={<ConfirmResetPassword/>}></Route>
-                
+                <Route path='shop/:productId' element={<ProductDetails/>}/>
                
             </Route>
             {/* Private Route */}
@@ -38,6 +43,10 @@ const AppRoutes = () => {
             </PrivateRoute>}>
              <Route index element={ <Dashboard/> }></Route>
              <Route path='profile' element={<Profile/>} ></Route>
+             <Route path='cart' element= {<Cart/> }></Route>
+             <Route path='orders' element={<Orders/>}/>
+             <Route path='payment/success' element={<PaymentSuccess/>}/>
+             <Route path='products/add' element={<AddProduct/>}/>
 
             </Route>
             

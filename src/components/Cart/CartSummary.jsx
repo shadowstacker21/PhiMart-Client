@@ -1,0 +1,67 @@
+import React, { useState } from 'react';
+import authApiClient from '../../Services/auth-api-client';
+import SuccessAlert from '../SuccessAlert';
+import ErrorAlert from '../ErrorAlert';
+
+const CartSummary = ({totalPrice,itemCount,cartId}) => {
+    const shipping = itemCount===0|| parseFloat(totalPrice) < 100 ? 0 : 10
+    const tax = parseFloat(totalPrice) * 0.10;
+    const orderTotal = parseFloat(totalPrice) + shipping + tax
+    const [message,setMessage]=useState("")
+    const deleteCart=()=>{
+       localStorage.removeItem("cartId")
+    }
+    const createOrder=async()=>{
+        try{
+            const order = await authApiClient.post("/orders/",{cart_id:cartId})
+            if(order.status === 201){
+                deleteCart()
+                setMessage("Order Placed Successfully");
+               
+               
+               
+            }
+        }catch(error){
+            console.log(error);
+        }
+    }
+    return (
+        <div className='card bg-base-100 shadow-xl'>
+            <div className="card-body">
+                {message&&(
+                     <SuccessAlert success={message}/>
+                )}
+                <h2 className='text-xl font-semibold mb-4'>Order Summary</h2>
+                <div className="space-y-2">
+                    <div className="flex justify-between">
+                        <span className='text-gray-500'>Subtotal {itemCount} items</span>
+                        <span>{totalPrice.toFixed(2)}tk</span>
+                    </div>
+                    <div className="flex justify-between">
+                        <span className='text-gray-500'>Shipping</span>
+                        <span className='badge badge-success'>{shipping===0?"Free":`${shipping}tk`}</span>
+                    </div>
+                    <div className="flex justify-between">
+                        <span className='text-gray-500'>Estimated Tax</span>
+                        <span>{tax.toFixed(2)}tk</span>
+                    </div>
+                    <div className="border-t border-gray-200 pt-2 mt-2">
+                        <div className="flex justify-between font-medium">
+                            <span>Order Total</span>
+                            <span>{orderTotal.toFixed(2)}tk</span>
+                        </div>
+                    </div>
+
+                </div>
+                <div className="card-actions justify-end mt-4">
+                    <button disabled={itemCount==0} onClick={createOrder} className='btn btn-primary w-full'>
+                        Procedd to Checkout
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    );
+};
+
+export default CartSummary;

@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
 import default_image from "../../assets/images/default.jpg"
 const ProductItem = ({product}) => {
     return (
+          <Link to={`/shop/${product.id}`}>
             <div className="card bg-base-100 w-96 shadow-sm">
     <figure>
         <img
@@ -16,6 +18,7 @@ const ProductItem = ({product}) => {
         </div>
     </div>
     </div>
+          </Link>
     );
 };
 

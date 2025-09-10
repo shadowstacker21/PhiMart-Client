@@ -3,10 +3,12 @@ import apiClient from "../Services/api-client";
 import SuccessAlert from "../components/SuccessAlert";
 
 
+
 const useAuth = () =>{
      const [user,setUser] = useState(null);
      const [errorMsg,setErrorMsg] = useState("")
      const [successMsg,setSuccessMsg]=useState("")
+    
 
     const getToken = () => {
         const token = localStorage.getItem("authTokens")
@@ -81,9 +83,11 @@ const useAuth = () =>{
        localStorage.setItem("authTokens",JSON.stringify(response.data))
     //    After Login set user
     await fetchUserProfile();
+    return {success:true}
       
       } catch(error){
             setErrorMsg(error.response.data?.detail);
+            return {success:false}
       }
     };
     // Register a User
@@ -98,10 +102,12 @@ const useAuth = () =>{
     }
    
     // Log Out User
-    const logoutUser=()=>{
+    const logoutUser=(navigate)=>{
         setAuthTokens(null);
         setUser(null);
         localStorage.removeItem("authTokens");
+        localStorage.removeItem("cartId");
+        navigate("/login")
 
 
     }

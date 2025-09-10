@@ -35,13 +35,13 @@ const FilteringSection = ({priceRange,handlePriceChange,
                 <input 
                 type="number" 
                 min={priceRange[0]} 
-                max="1000"
+                max="100000"
                 onChange={(e)=>handlePriceChange(1,Number(e.target.value))}
                 value={priceRange[1]} className="w-20 p-2 border rounded-md" />
                 <input 
                 type="range"
                  min={priceRange[0]}
-                 max="1000"
+                 max="100000"
                  step="10"
                  value={priceRange[1]} 
                   onChange={(e)=>handlePriceChange(1,Number(e.target.value))}
