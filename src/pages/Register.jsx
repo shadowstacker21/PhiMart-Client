@@ -195,13 +195,7 @@ const Register = () => {
                         <button type='submit' className='btn btn-primary w-full'>Sign Up</button>
 
                     </form>
-                    <button
-                    onClick={handleresent}
-                    disabled={!registerdEmail || isDisable}
-                    
-                    className='link link-primary font-semibold' >
-                       {isDisable?`Resend in ${count}s`:"Resend Code"}
-                        </button>
+                   
                     <div className='text-center mt-4'>
                         <p className='text-base-content/70'>
                         Already have an account?{" "}
